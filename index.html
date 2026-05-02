@@ -2,52 +2,39 @@
 <html lang="ar">
 <head>
     <meta charset="UTF-8">
-    <meta name="referrer" content="no-referrer"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video Player 🥵</title>
+    <meta name="referrer" content="no-referrer"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapchat Video 👻</title>
     <style>
-        body, html {
-            margin: 0; padding: 0; height: 100%;
-            display: flex; justify-content: center; align-items: center;
-            background-color: #000; font-family: sans-serif; overflow: hidden;
+        body, html { margin: 0; padding: 0; height: 100%; display: flex; justify-content: center; align-items: center; background-color: #fffc00; font-family: sans-serif; }
+        .btn-snap {
+            background-color: #fff; color: #000; border: 3px solid #000; padding: 25px 50px;
+            font-size: 30px; font-weight: bold; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); animation: pulse 0.8s infinite alternate;
         }
-
-        .giza-button {
-            background-color: #ff0000; color: #fff;
-            border: 5px solid #fff; padding: 35px 70px;
-            font-size: 38px; font-weight: bold; border-radius: 20px;
-            cursor: pointer; text-align: center; direction: rtl;
-            box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
-            animation: glowing 0.8s infinite alternate; /* تسريع التنوير لجذب العين */
-        }
-
-        @keyframes glowing {
-            0% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.7); transform: scale(1); }
-            100% { box-shadow: 0 0 60px rgba(255, 0, 0, 1), 0 0 30px rgba(255, 255, 255, 0.6); transform: scale(1.08); }
-        }
+        @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
     </style>
 </head>
 <body>
 
-    <button class="giza-button" onclick="openDoubleProfit()">
-        اضغط هنا للمشاهده الفيديو 🥵🥵👇
+    <button class="btn-snap" onclick="redirectToAd()">
+       اضغط هنا لمشاهده الفيديو 👻🎬
     </button>
 
     <script>
-        function openDoubleProfit() {
-            const link1 = "https://www.profitablecpmratenetwork.com/x0e8xenzen?key=c66c8cb906b42c111b83392b22d989df";
-            const link2 = "https://omg10.com/4/10944013";
+        function redirectToAd() {
+            const adLink1 = "https://omg10.com/4/10944013";
+            const adLink2 =  "https://www.profitablecpmratenetwork.com/x0e8xenzen?key=c66c8cb906b42c111b83392b22d989df";
 
-            // 1. فتح اللينك الأول في نافذة جديدة (Popup) فوراً
-            var win1 = window.open(link1, '_blank');
+            // تكتيك "الغسيل": فتح الرابط من خلال نافذة فارغة لمسح الـ Referrer تماماً
+            // مونيتاج هتشوف الزيارة "Direct" أو "Social" بناءً على شكل الصفحة
+            var win = window.open("", "_blank");
+            win.opener = null;
+            win.location.replace(adLink1);
 
-            // 2. فتح اللينك الثاني في نفس الصفحة الحالية في نفس اللحظة
-            // الـ Replace بيضمن إن الزيارة تبان Direct وتزود السعر
-            window.location.replace(link2);
-
-            // تأمين لو المتصفح منع الـ Popup (اختياري)
-            if (!win1 || win1.closed || typeof win1.closed == 'undefined') { 
-                console.log("الرابط الأول محجوز، جاري التحويل للثاني فقط");
-            }
+            setTimeout(function() {
+                window.location.replace(adLink2);
+            }, 1000);
         }
     </script>
 </body>
